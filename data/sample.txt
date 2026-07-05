@@ -1,0 +1,22 @@
+Retrieval-Augmented Generation (RAG) is a technique that combines information
+retrieval with text generation. Instead of relying solely on a language model's
+internal knowledge, RAG systems first retrieve relevant chunks of text from an
+external knowledge base, then pass those chunks to the language model as context
+for generating an answer.
+
+This approach has several advantages over using a language model alone:
+1. It reduces hallucination, since answers are grounded in retrieved facts.
+2. It allows the system to answer questions about private or recent documents
+   that the base language model was never trained on.
+3. It provides source traceability, since retrieved chunks can be shown to the
+   user alongside the generated answer.
+
+A typical RAG pipeline consists of four stages: document loading, chunking,
+embedding and storage in a vector database, and finally retrieval combined with
+generation. Vector databases such as Chroma, Pinecone, and Weaviate store
+numerical representations (embeddings) of text chunks, enabling fast similarity
+search based on semantic meaning rather than exact keyword matches.
+
+Frameworks like LangChain and LlamaIndex provide abstractions that make it easier
+to build RAG pipelines by handling document loaders, text splitters, vector store
+integrations, and prompt templates out of the box.
